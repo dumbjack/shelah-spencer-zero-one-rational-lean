@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: Shelah-Spencer Non-Convergence Law for Rational Exponents
+  description: Lean 4.36.0 formalization of Shelah and Spencer (1988), proving that
+    for every rational 0 < α < 1 there exists a first-order graph sentence whose probability
+    in G(n, n^(-α)) does not converge as n → ∞.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  - math.PR
+  msc2020:
+  - 03C13
+  - 05C80
+sources:
+- title: Zero-one laws for sparse random graphs
+  authors:
+  - Saharon Shelah
+  - Joel Spencer
+  location: Journal of the American Mathematical Society, Vol. 1, No. 1 (1988), pp. 97–115, DOI 10.1090/S0894-0347-1988-0924703-8
+  type: paper
+  relationship: formalizes
+  note: Theorem 2 (failure of the first-order zero-one law for G(n, n^(-α)) for every rational α ∈ (0, 1)).
+- title: google-deepmind/formal-conjectures (FormalConjectures/Paper/ShelahSpencerZeroOneLaw.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/Paper/ShelahSpencerZeroOneLaw.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): ShelahSpencerZeroOneLaw.zeroOne_rational.'
+- title: lefttosolve2/open-math-agents (reductions/ShelahSpencerZeroOneLaw.zeroOne_rational.R1.lean)
+  location: https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/ShelahSpencerZeroOneLaw.zeroOne_rational.R1.lean
+  type: other
+  relationship: adapts
+  note: 'Apache-2.0 partial reduction (first-order mod-100 counter framework reducing zeroOne_rational to H1 and H2), ported and attributed in Solution/Counter.lean.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/Paper/ShelahSpencerZeroOneLaw.lean
+  relationship: adapts
+  note: Adapted ShelahSpencerZeroOneLaw.zeroOne_rational from upstream commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/ShelahSpencerZeroOneLaw.zeroOne_rational.R1.lean
+  relationship: adapts
+  note: Adapted Apache-2.0 R1.lean first-order mod-100 counter reduction (H1 ∧ H2 → zeroOne_rational) in Solution/Counter.lean.
+status:
+  scope: Lean 4 formalization by Gemini Neon of ShelahSpencerZeroOneLaw.zeroOne_rational
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean; Challenge.lean
+    intentionally retains the sorry placeholder for comparator statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: ShelahSpencerZeroOneLaw
+  statements:
+  - name: zeroOne_rational
+    status: exact
+    note: Exact match verified against FormalConjectures/Paper/ShelahSpencerZeroOneLaw.lean
+      at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
